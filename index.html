@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wajose Smart Wear - Online Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8f8f8}
+header{background:#000;color:#fff;text-align:center;padding:20px}
+nav{display:flex;justify-content:center;gap:20px;background:#111;padding:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none}
+.hero{background:url('https://images.unsplash.com/photo-1521334884684-d80222895322') center/cover;color:#fff;text-align:center;padding:100px 20px}
+.btn{background:#e91e63;color:#fff;padding:10px 20px;border:none;border-radius:6px;cursor:pointer}
+.section{padding:40px 20px;text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+.card img{width:100%;border-radius:10px}
+.price{color:#e91e63;font-weight:bold}
+.cart{position:fixed;top:0;right:0;width:300px;height:100%;background:#fff;box-shadow:-2px 0 10px rgba(0,0,0,0.2);padding:20px;overflow:auto}
+.cart h3{text-align:center}
+footer{background:#111;color:#fff;text-align:center;padding:20px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px;border-radius:50%}
+</style>
+</head>
+<body>
+
+<header>
+<h1>WAJOSE SMART WEAR</h1>
+<p>Shop Online | Pay via M-Pesa | Delivered Countrywide</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#cart">Cart</a>
+</nav>
+
+<section class="hero">
+<h1>Fashion That Speaks 🔥</h1>
+<button class="btn" onclick="scrollToShop()">Shop Now</button>
+</section>
+
+<section id="shop" class="section">
+<h2>Products</h2>
+<div class="products" id="productList"></div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Your Cart</h3>
+<ul id="cartItems"></ul>
+<p><strong>Total: KES <span id="total">0</span></strong></p>
+<button class="btn" onclick="checkout()">Checkout</button>
+</div>
+
+<footer>
+<p>© 2026 Wajose Smart Wear | Powered by MoNa Tech</p>
+</footer>
+
+<a href="https://wa.me/254759564665" class="whatsapp">💬</a>
+
+<script>
+const products = [
+ {name:"T-Shirt",price:300,img:"https://images.unsplash.com/photo-1520975922284-6b3b2c7c1e6c"},
+ {name:"2-Piece Set",price:950,img:"https://images.unsplash.com/photo-1520974735194-9c82b08c78c0"},
+ {name:"Dress",price:1200,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d"}
+];
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function displayProducts(){
+ let html="";
+ products.forEach((p,i)=>{
+  html+=`<div class="card">
+   <img src="${p.img}">
+   <h3>${p.name}</h3>
+   <p class="price">KES ${p.price}</p>
+   <button class="btn" onclick="addToCart(${i})">Add to Cart</button>
+  </div>`;
+ });
+ document.getElementById('productList').innerHTML=html;
+}
+
+function addToCart(i){
+ cart.push(products[i]);
+ localStorage.setItem('cart',JSON.stringify(cart));
+ renderCart();
+}
+
+function renderCart(){
+ let list="";
+ let total=0;
+ cart.forEach(item=>{
+  list+=`<li>${item.name} - KES ${item.price}</li>`;
+  total+=item.price;
+ });
+ document.getElementById('cartItems').innerHTML=list;
+ document.getElementById('total').innerText=total;
+}
+
+function checkout(){
+ let total=document.getElementById('total').innerText;
+ let msg=`Hello, I want to order items worth KES ${total}`;
+ window.open(`https://wa.me/254759564665?text=${encodeURIComponent(msg)}`);
+ alert("Proceed to pay via M-Pesa. Confirmation will be done via WhatsApp.");
+}
+
+function scrollToShop(){
+ document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+displayProducts();
+renderCart();
+</script>
+
+</body>
+</html>
+
